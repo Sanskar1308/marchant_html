@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCM System - My Profile</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navbar will be loaded here -->
+    
+    <div class="container">
+        <!-- Profile Title -->
+        <div class="dashboard-title">
+            <i class="fas fa-user"></i>
+            <h1>My Profile</h1>
+        </div>
+
+        <!-- Profile Form -->
+        <div class="profile-section">
+            <form id="profileForm" class="profile-form">
+                <div class="form-group">
+                    <label for="merchantName">Merchant Name *</label>
+                    <input type="text" id="merchantName" name="merchantName" value="Test Merchant" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="merchantId">Merchant ID</label>
+                    <input type="text" id="merchantId" name="merchantId" value="TEST001" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactNumber">Contact Number</label>
+                    <input type="tel" id="contactNumber" name="contactNumber" value="+234567890" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="businessName">Business Name</label>
+                    <input type="text" id="businessName" name="businessName" value="Test Business" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="businessAddress">Business Address</label>
+                    <textarea id="businessAddress" name="businessAddress" rows="4" required>Test Address</textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-update">
+                        <i class="fas fa-save"></i>
+                        Update Profile
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Mobile Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <script src="navbar.js"></script>
+    <script src="profile.js"></script>
+</body>
+
+</html>

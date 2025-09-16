@@ -1,0 +1,1070 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Light mode colors */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --bg-tertiary: #e9ecef;
+    --text-primary: #212529;
+    --text-secondary: #6c757d;
+    --border-color: #dee2e6;
+    --shadow: rgba(0, 0, 0, 0.1);
+    --card-bg: #ffffff;
+    --header-bg: #ffffff;
+    --modal-bg: #ffffff;
+    --input-bg: #ffffff;
+    --hover-bg: #f8f9fa;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        /* Dark mode colors */
+        --bg-primary: #1a1a1a;
+        --bg-secondary: #2d2d2d;
+        --bg-tertiary: #404040;
+        --text-primary: #ffffff;
+        --text-secondary: #b0b0b0;
+        --border-color: #404040;
+        --shadow: rgba(0, 0, 0, 0.3);
+        --card-bg: #2d2d2d;
+        --header-bg: #1a1a1a;
+        --modal-bg: #2d2d2d;
+        --input-bg: #404040;
+        --hover-bg: #404040;
+    }
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg-primary);
+    min-height: 100vh;
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* Header */
+.header {
+    background: var(--header-bg);
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 2px 4px var(--shadow);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.logo i {
+    font-size: 20px;
+    color: var(--text-secondary);
+}
+
+.menu-toggle {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: none; /* Hidden by default on desktop */
+}
+
+.menu-toggle:hover {
+    background: var(--hover-bg);
+    transform: translateY(-1px);
+}
+
+/* Dashboard Title */
+.dashboard-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0;
+    padding: 0 16px;
+}
+
+.dashboard-title i {
+    font-size: 24px;
+    color: var(--text-secondary);
+}
+
+.dashboard-title h1 {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.stat-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 2px 8px var(--shadow);
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px var(--shadow);
+}
+
+.stat-card.total {
+    border-left: 4px solid #6c757d;
+}
+
+.stat-card.pending {
+    border-left: 4px solid #ffc107;
+}
+
+.stat-card.progress {
+    border-left: 4px solid #17a2b8;
+}
+
+.stat-card.resolved {
+    border-left: 4px solid #28a745;
+}
+
+.stat-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stat-number {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--text-primary);
+}
+
+.stat-label {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.stat-icon {
+    font-size: 32px;
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+/* Complaints Section */
+.complaints-section {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 8px var(--shadow);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.section-title i {
+    color: var(--text-secondary);
+}
+
+.new-complaint-btn {
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.new-complaint-btn:hover {
+    background: var(--text-secondary);
+    transform: translateY(-1px);
+}
+
+/* Table */
+.table-container {
+    overflow-x: auto;
+    border-radius: 12px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+}
+
+.complaints-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.complaints-table th,
+.complaints-table td {
+    padding: 16px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.complaints-table th {
+    background: var(--bg-tertiary);
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+}
+
+.complaints-table tbody tr {
+    transition: background 0.3s ease;
+    background: var(--card-bg);
+}
+
+.complaints-table tbody tr:hover {
+    background: var(--hover-bg);
+}
+
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-pending {
+    background: #ffc107;
+    color: #000;
+}
+
+.status-progress {
+    background: #17a2b8;
+    color: #fff;
+}
+
+.status-resolved {
+    background: #28a745;
+    color: #fff;
+}
+
+.priority-high {
+    color: #dc3545;
+    font-weight: 600;
+}
+
+.priority-medium {
+    color: #ffc107;
+    font-weight: 600;
+}
+
+.priority-low {
+    color: #28a745;
+    font-weight: 600;
+}
+
+.priority-critical {
+    color: #dc3545;
+    font-weight: 700;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--modal-bg);
+    border-radius: 16px;
+    padding: 24px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 30px var(--shadow);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.modal-header h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+    background: var(--hover-bg);
+    color: var(--text-primary);
+}
+
+/* Form */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--input-bg);
+    color: var(--text-primary);
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--text-secondary);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--text-primary);
+    box-shadow: 0 0 0 2px rgba(108, 117, 125, 0.2);
+}
+
+.form-group select option {
+    background: var(--modal-bg);
+    color: var(--text-primary);
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 24px;
+}
+
+.btn-cancel,
+.btn-submit {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-cancel {
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.btn-cancel:hover {
+    background: var(--hover-bg);
+    color: var(--text-primary);
+}
+
+.btn-submit {
+    background: var(--text-primary);
+    color: var(--bg-primary);
+}
+
+.btn-submit:hover {
+    background: var(--text-secondary);
+    transform: translateY(-1px);
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-secondary);
+}
+
+.empty-state i {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+    color: var(--text-secondary);
+}
+
+.empty-state p {
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.empty-state small {
+    font-size: 14px;
+    opacity: 0.8;
+    color: var(--text-secondary);
+}
+
+/* Responsive Design */
+@media (min-width: 768px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .container {
+        padding: 0 24px;
+    }
+
+    .dashboard-title {
+        padding: 0;
+    }
+}
+
+@media (min-width: 1024px) {
+    .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .section-header {
+        flex-wrap: nowrap;
+    }
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stat-card,
+.complaints-section {
+    animation: fadeIn 0.6s ease-out;
+}
+
+.stat-card:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.stat-card:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.stat-card:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.complaints-section {
+    animation-delay: 0.4s;
+}/* Naviga
+tion Links */
+.nav-links {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+.nav-link:hover {
+    background: var(--hover-bg);
+    color: var(--text-primary);
+}
+
+.nav-link.active {
+    background: var(--text-primary);
+    color: var(--bg-primary);
+}
+
+.nav-link i {
+    font-size: 16px;
+}
+
+/* User Info */
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-secondary);
+}
+
+.user-info i {
+    font-size: 18px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.user-info i:hover {
+    color: var(--text-primary);
+}
+
+.user-name {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Profile Section */
+.profile-section {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 32px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 8px var(--shadow);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.profile-form .form-group {
+    margin-bottom: 0;
+}
+
+.profile-form input[readonly] {
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    cursor: not-allowed;
+}
+
+.btn-update {
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    border: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+    transition: all 0.3s ease;
+    font-size: 16px;
+    align-self: flex-start;
+}
+
+.btn-update:hover {
+    background: var(--text-secondary);
+    transform: translateY(-1px);
+}
+
+/* Mobile Navigation */
+@media (max-width: 768px) {
+    .header-content {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        padding-top: 12px;
+        border-top: 1px solid var(--border-color);
+        gap: 12px;
+    }
+    
+    .nav-link {
+        flex: 1;
+        justify-content: center;
+        padding: 10px 8px;
+        font-size: 12px;
+    }
+    
+    .nav-link span {
+        display: none;
+    }
+    
+    .user-info {
+        gap: 8px;
+    }
+    
+    .user-name {
+        font-size: 14px;
+    }
+    
+    .profile-section {
+        padding: 24px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-links {
+        gap: 8px;
+    }
+    
+    .nav-link {
+        padding: 8px 6px;
+        min-width: 60px;
+    }
+}/* Mobile 
+Navigation */
+.mobile-nav {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 280px;
+    height: 100vh;
+    background: var(--card-bg);
+    border-right: 1px solid var(--border-color);
+    box-shadow: 2px 0 10px var(--shadow);
+    z-index: 9999 !important;
+    transition: left 0.3s ease;
+    overflow-y: auto;
+}
+
+.mobile-nav.active {
+    left: 0;
+    pointer-events: auto;
+}
+
+.mobile-nav-content {
+    padding: 20px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    pointer-events: auto;
+    position: relative;
+    z-index: 1;
+}
+
+.mobile-user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    margin-bottom: 24px;
+}
+
+.mobile-avatar {
+    width: 48px;
+    height: 48px;
+    background: var(--text-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bg-primary);
+    font-size: 20px;
+}
+
+.mobile-user-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.mobile-user-name {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 16px;
+}
+
+.mobile-user-role {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.mobile-nav-links {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.mobile-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+    transition: all 0.3s ease;
+    font-size: 15px;
+}
+
+.mobile-nav-link:hover {
+    background: var(--hover-bg);
+    color: var(--text-primary);
+}
+
+.mobile-nav-link.active {
+    background: var(--text-primary);
+    color: var(--bg-primary);
+}
+
+.mobile-nav-link i {
+    font-size: 18px;
+    width: 20px;
+    text-align: center;
+}
+
+.mobile-nav-footer {
+    border-top: 1px solid var(--border-color);
+    padding-top: 16px;
+    margin-top: 16px;
+}
+
+.mobile-nav-link.logout {
+    color: #dc3545;
+}
+
+.mobile-nav-link.logout:hover {
+    background: rgba(220, 53, 69, 0.1);
+    color: #dc3545;
+}
+
+/* Mobile Overlay */
+.mobile-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9998;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.mobile-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Ensure overlay doesn't cover the mobile nav */
+@media (max-width: 768px) {
+    .mobile-overlay.active {
+        /* Create a clip path to exclude the nav area */
+        clip-path: polygon(280px 0%, 100% 0%, 100% 100%, 280px 100%);
+    }
+}
+
+/* Responsive Updates */
+@media (max-width: 768px) {
+    .desktop-nav {
+        display: none;
+    }
+    
+    .menu-toggle {
+        display: block;
+    }
+    
+    .mobile-nav {
+        display: block;
+    }
+    
+    .mobile-overlay {
+        display: block;
+    }
+    
+    .user-name {
+        display: none;
+    }
+}/* Addi
+tional Mobile Fixes */
+@media (max-width: 768px) {
+    /* Ensure table is scrollable on mobile */
+    .table-container {
+        max-width: calc(100vw - 32px);
+        margin: 0 auto;
+        position: relative;
+        z-index: 1;
+        touch-action: pan-x;
+    }
+    
+    .complaints-table {
+        font-size: 14px;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .complaints-table th,
+    .complaints-table td {
+        padding: 12px 8px;
+        white-space: nowrap;
+    }
+    
+    /* Ensure buttons are clickable */
+    .new-complaint-btn {
+        position: relative;
+        z-index: 2;
+        touch-action: manipulation;
+    }
+    
+    .complaints-section {
+        position: relative;
+        z-index: 1;
+    }
+    
+    /* Ensure hamburger is clickable */
+    .menu-toggle {
+        z-index: 1002;
+        position: relative;
+        touch-action: manipulation;
+    }
+    
+    /* Fix header layout on mobile */
+    .header-content {
+        flex-wrap: nowrap;
+        position: relative;
+        z-index: 1002;
+    }
+    
+    /* Hide desktop navigation completely on mobile */
+    .desktop-nav {
+        display: none !important;
+    }
+    
+    /* Ensure modal has higher z-index than mobile nav */
+    .modal {
+        z-index: 10000;
+    }
+    
+    /* Ensure hamburger is above everything */
+    .menu-toggle {
+        z-index: 10001;
+        position: relative;
+    }
+    
+    /* Fix body scroll when mobile nav is open */
+    body.mobile-nav-open {
+        overflow: hidden;
+        position: fixed;
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .complaints-table th,
+    .complaints-table td {
+        padding: 8px 6px;
+        font-size: 12px;
+    }
+    
+    .table-container {
+        max-width: calc(100vw - 16px);
+    }
+}/* To
+uch and Mobile Interaction Fixes */
+@media (max-width: 768px) {
+    /* Ensure all interactive elements are touchable */
+    button, .btn, .nav-link, .mobile-nav-link {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+    }
+    
+    /* Fix table scrolling on mobile */
+    .table-container {
+        -webkit-overflow-scrolling: touch;
+        overflow-x: auto;
+        overflow-y: visible;
+    }
+    
+    /* Prevent mobile nav from interfering with content */
+    .mobile-nav:not(.active) {
+        pointer-events: none;
+    }
+    
+    .mobile-nav.active {
+        pointer-events: auto;
+    }
+    
+    /* Ensure content is not blocked by mobile nav */
+    .container {
+        position: relative;
+        z-index: 1;
+    }
+    
+    /* Fix modal positioning on mobile */
+    .modal-content {
+        position: fixed;
+        z-index: 1004;
+    }
+    
+    /* Improve button touch targets */
+    .new-complaint-btn {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    .menu-toggle {
+        min-height: 44px;
+        min-width: 44px;
+    }
+}/* Forc
+e mobile navigation to appear above everything */
+@media (max-width: 768px) {
+    .mobile-nav {
+        z-index: 9999 !important;
+        position: fixed !important;
+    }
+    
+    .mobile-overlay {
+        z-index: 9998 !important;
+        position: fixed !important;
+    }
+    
+    /* Ensure no other elements interfere */
+    .header {
+        z-index: 1000;
+        position: relative;
+    }
+    
+    .container {
+        z-index: 1;
+        position: relative;
+    }
+    
+    .stats-grid,
+    .complaints-section {
+        z-index: 1;
+        position: relative;
+    }
+}/* 
+Fix mobile navigation interaction issues */
+@media (max-width: 768px) {
+    /* Ensure mobile nav is always interactive */
+    .mobile-nav {
+        pointer-events: auto !important;
+    }
+    
+    .mobile-nav.active {
+        pointer-events: auto !important;
+        z-index: 9999 !important;
+    }
+    
+    /* Ensure all mobile nav content is clickable */
+    .mobile-nav-content,
+    .mobile-nav-link,
+    .mobile-user-info {
+        pointer-events: auto !important;
+    }
+    
+    /* Make sure overlay doesn't interfere with nav */
+    .mobile-overlay.active {
+        pointer-events: auto;
+        /* Only allow clicks on the overlay area, not the nav */
+    }
+    
+    /* Ensure nav links are always clickable */
+    .mobile-nav-link {
+        position: relative;
+        z-index: 1;
+        cursor: pointer;
+    }
+}
